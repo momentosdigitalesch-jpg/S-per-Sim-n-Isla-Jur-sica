@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b35">
+    <title>Súper Simón - Isla Jurásica</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="game">
+
+    <section id="inicio" class="screen welcome">
+        <div class="sun"></div>
+        <div class="welcome-content">
+            <p class="eyebrow">UNA AVENTURA EXTRAORDINARIA</p>
+            <h1>SÚPER <span>SIMÓN</span></h1>
+            <p class="subtitle">ISLA JURÁSICA</p>
+
+            <div class="hero-preview">
+                <div class="hero-placeholder">
+                    <img src="img/simon.png" alt="Súper Simón">
+                    <small>SÚPER SIMÓN</small>
+                </div>
+                <div class="rex-placeholder">
+                    <img src="img/rex.png" alt="Rex">
+                    <small>REX</small>
+                </div>
+            </div>
+
+            <div class="speech">
+                <img src="img/rex.png" alt="Rex">
+                <p id="mensajeRex">¡Hola, Súper Simón! ¡Te estaba esperando!</p>
+            </div>
+
+            <button id="btnComenzar" class="main-button">
+                ¡COMENZAR AVENTURA! 🚀
+            </button>
+            <p class="welcome-footer">Un mundo lleno de dinosaurios te espera.</p>
+        </div>
+    </section>
+
+    <section id="mapa" class="screen map-screen hidden">
+        <header class="top-bar">
+            <div class="player-info">
+                <img src="img/simon.png" alt="Súper Simón">
+                <div>
+                    <strong>Súper Simón</strong>
+                    <small>Héroe de Isla Jurásica</small>
+                </div>
+            </div>
+            <div class="stars">⭐ <span id="totalEstrellas">0</span></div>
+        </header>
+
+        <div class="map-heading">
+            <h2>🌴 ISLA JURÁSICA</h2>
+            <p>¡Elige dónde quieres explorar!</p>
+        </div>
+
+        <div class="rex-guide">
+            <img src="img/rex.png" alt="Rex">
+            <div>
+                <strong>¡Hola, Simón!</strong>
+                <p id="consejoRex">¡Vamos a descubrir nuestra isla!</p>
+            </div>
+            <button id="btnHablar" aria-label="Escuchar a Rex">🔊</button>
+        </div>
+
+        <div class="island-map">
+            <img class="island-background" src="img/isla.png" alt="Mapa de Isla Jurásica">
+
+            <button class="location jungle" data-zone="selva">
+                <img src="img/selva.png" alt="Selva Jurásica">
+                <strong>Selva Jurásica</strong><small>Explorar</small>
+            </button>
+            <button class="location base" data-zone="cuartel">
+                <img src="img/cuartel.png" alt="Cuartel Secreto">
+                <strong>Cuartel Secreto</strong><small>Mi base secreta</small>
+            </button>
+            <button class="location volcano" data-zone="volcan">
+                <img src="img/volcan.png" alt="Volcán Misterioso">
+                <strong>Volcán Misterioso</strong><small>Gran desafío</small>
+            </button>
+            <button class="location cave" data-zone="cueva">
+                <img src="img/cueva.png" alt="Cueva de Cristales">
+                <strong>Cueva de Cristales</strong><small>Buscar tesoros</small>
+            </button>
+            <button class="location lake" data-zone="lago">
+                <img src="img/lago.png" alt="Lago de Dinosaurios">
+                <strong>Lago de Dinosaurios</strong><small>Conocer amigos</small>
+            </button>
+        </div>
+
+        <footer class="bottom-bar">
+            <button id="btnAventuras">📖 Mis aventuras</button>
+            <button id="btnExplorar">🗺️ Explorar isla</button>
+        </footer>
+    </section>
+
+    <section id="aventura" class="screen adventure-screen hidden">
+        <header class="adventure-header">
+            <button id="btnVolver" class="back-button">← Volver al mapa</button>
+            <div class="world-title">
+                <span id="iconoZona">🌳</span>
+                <strong id="tituloZona">Selva Jurásica</strong>
+            </div>
+            <div class="world-stars">⭐ <span id="estrellasAventura">0</span></div>
+        </header>
+
+        <div class="game-world" id="gameWorld">
+            <img id="fondoMundo" class="world-background"
+                 src="img/selva.png" alt="Escenario de aventura">
+
+            <div class="world-message" id="mensajeMundo">
+                ¡Explora la selva, Súper Simón!
+            </div>
+
+            <div class="character simon-character" id="personajeSimon">
+                <div class="sprite" role="img" aria-label="Súper Simón"></div>
+            </div>
+
+            <div class="character rex-character" id="personajeRex">
+                <div class="sprite" role="img" aria-label="Rex"></div>
+            </div>
+
+            <div class="ground-line"></div>
+        </div>
+
+        <div class="adventure-info">
+            <p id="descripcionZona">¡Hay muchos secretos por descubrir!</p>
+            <div class="adventure-rex">
+                <img src="img/rex.png" alt="Rex">
+                <p id="dialogoZona">¡Vamos, Simón! ¡La aventura nos espera!</p>
+                <button id="btnHablarZona" aria-label="Rex habla">🔊</button>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <div class="movement-controls">
+                <button class="control-button" id="btnIzquierda"
+                        aria-label="Mover a la izquierda">◀</button>
+                <button class="control-button" id="btnDerecha"
+                        aria-label="Mover a la derecha">▶</button>
+            </div>
+            <button class="control-button jump-button" id="btnSaltar">
+                ⬆ <small>SALTAR</small>
+            </button>
+        </div>
+
+        <p class="keyboard-help">
+            Computador: ← → o A / D para moverte · ESPACIO para saltar
+        </p>
+        <button id="btnMision" class="main-button mission-start">
+            ¡COMENZAR MISIÓN! ⭐
+        </button>
+    </section>
+
+    <section id="mision" class="screen mission-screen hidden">
+        <button id="btnVolverMision" class="back-button">← Volver</button>
+        <div class="mission-content">
+            <span class="mission-icon">🥚</span>
+            <h2>¡Misión dinosaurio!</h2>
+            <p id="preguntaMision">¿Cuántos huevos ves en el nido?</p>
+            <div class="eggs" id="huevos">🥚 🥚 🥚</div>
+            <div class="answer-buttons">
+                <button data-answer="2">2</button>
+                <button data-answer="3">3</button>
+                <button data-answer="4">4</button>
+            </div>
+            <p id="resultadoMision" aria-live="polite"></p>
+        </div>
+    </section>
+
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
